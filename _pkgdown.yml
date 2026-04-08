@@ -1,0 +1,90 @@
+template:
+  bootstrap: 5
+  bootswatch: flatly
+
+development:
+  mode: release
+
+url: https://dai540.github.io/MCSim/
+
+home:
+  title: MCSim
+  description: Monte Carlo reconstruction and validation of public Warpspeed forecast pages.
+  sidebar:
+    structure: []
+
+repo:
+  url:
+    home: https://github.com/dai540/MCSim
+    source: https://github.com/dai540/MCSim/blob/main
+    issue: https://github.com/dai540/MCSim/issues/
+    user: https://github.com/
+
+navbar:
+  structure:
+    left: [intro, reference, articles]
+    right: [github, search]
+  components:
+    intro:
+      text: Get Started
+      href: index.html
+    reference:
+      text: Reference
+      href: reference/index.html
+    github:
+      icon: fa-github
+      href: https://github.com/dai540/MCSim
+      aria-label: GitHub repository
+
+articles:
+  - title: Core tutorials
+    navbar: Core
+    contents:
+      - getting-started
+      - validation-overview
+  - title: Trial reports
+    navbar: Trials
+    contents:
+      - forecast-exp-amgn
+      - forecast-exp-rvmd
+      - forecast-exp-mltx
+      - forecast-exp-celc
+      - forecast-exp-nvs
+      - forecast-exp-apge
+      - forecast-exp-rzlt
+      - forecast-exp-vrtx
+      - forecast-exp-agio
+      - forecast-exp-xene
+      - forecast-exp-tecx
+      - forecast-exp-cybn
+      - forecast-exp-goss
+      - forecast-exp-idya
+      - forecast-exp-nams
+
+reference:
+  - title: Core workflows
+    contents:
+      - read_mcsim_catalog
+      - get_forecast_spec
+      - list_forecasts
+      - simulate_forecast
+      - run_catalog_analysis
+      - summarise_catalog_analysis
+  - title: Plotting
+    contents:
+      - plot_catalog_calibration
+      - plot_catalog_error
+      - plot_trial_primary_with_actual
+      - plot_trial_metric_comparison
+  - title: Trial validation helpers
+    contents:
+      - read_trial_validation
+      - get_trial_validation
+      - trial_source_table
+      - trial_published_parameter_table
+      - trial_validation_table
+      - trial_forecast_summary_table
+      - trial_actual_comparison_table
+      - trial_model_markdown
+      - trial_reconstruction_markdown
+      - trial_discussion_markdown

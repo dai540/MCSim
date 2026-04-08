@@ -1,0 +1,181 @@
+validations:
+  - id: exp-amgn
+    as_of: "2026-04-03"
+    actual_trial_state: "enrolling"
+    actual_outcome: "pending"
+    comparable_to_emulator_primary: false
+    source_type: "official company update and trial registry"
+    source_date: "2025-11-05"
+    source_url: "https://www.amgen.com/newsroom/press-releases/2025/11/amgen-reports-third-quarter-2025-financial-results"
+    secondary_source_date: "2026-02-05"
+    secondary_source_url: "https://clinicaltrials.gov/study/NCT07136012"
+    actual_result_summary: "Amgen said the Phase 3 OCEAN(a)-PreEvent study had been initiated and was enrolling patients; no topline efficacy readout was located."
+    comparison_summary: "No direct efficacy validation is possible yet because the trial is still enrolling."
+
+  - id: exp-rvmd
+    as_of: "2026-04-03"
+    actual_trial_state: "ongoing_readout_pending"
+    actual_outcome: "pending"
+    comparable_to_emulator_primary: false
+    source_type: "official company update"
+    source_date: "2026-02-25"
+    source_url: "https://ir.revmed.com/news-releases/news-release-details/revolution-medicines-reports-fourth-quarter-and-full-year-2025/"
+    actual_result_summary: "Revolution Medicines said RASolute 302 remained on track for readout in the first half of 2026, but no public topline dataset was located."
+    comparison_summary: "The forecast remains unvalidated against efficacy data as of April 3, 2026."
+
+  - id: exp-mltx
+    as_of: "2026-04-03"
+    actual_trial_state: "ongoing_readout_pending"
+    actual_outcome: "pending"
+    comparable_to_emulator_primary: false
+    source_type: "official company update"
+    source_date: "2026-02-02"
+    source_url: "https://ir.moonlaketx.com/news-releases/news-release-details/moonlake-immunotherapeutics-announces-positive-outcome-type-b/"
+    actual_result_summary: "MoonLake described the Phase 3 IZAR-1 primary endpoint readout as a mid-2026 catalyst; no public IZAR-1 topline efficacy release was located."
+    comparison_summary: "No direct validation is possible yet because the trial has not publicly read out."
+
+  - id: exp-celc
+    as_of: "2026-04-03"
+    actual_trial_state: "mutant_cohort_pending"
+    actual_outcome: "pending"
+    comparable_to_emulator_primary: false
+    source_type: "official company update"
+    source_date: "2025-11-12"
+    source_url: "https://ir.celcuity.com/news-releases/news-release-details/celcuity-inc-reports-third-quarter-2025-financial-results-and"
+    actual_result_summary: "Celcuity said the PIK3CA-mutant cohort was fully enrolled and expected topline data in late Q1 2026 or Q2 2026; no mutant-cohort topline release was found. A separate wild-type cohort had already reported positive results."
+    comparison_summary: "The exact cohort forecasted by Warpspeed remains pending, so only indirect context from the positive wild-type cohort is available."
+
+  - id: exp-nvs
+    as_of: "2026-04-03"
+    actual_trial_state: "event_driven_pending"
+    actual_outcome: "pending"
+    comparable_to_emulator_primary: false
+    source_type: "official partner statement"
+    source_date: "2025-01-31"
+    source_url: "https://ir.ionis.com/static-files/66c5e90a-3651-480d-a596-1cf0d1a52991"
+    actual_result_summary: "Ionis said Novartis had updated pelacarsen Phase 3 timing to the first half of 2026 based on blinded event accrual; no public HORIZON topline release was found through April 3, 2026."
+    comparison_summary: "The trial is still awaiting public outcomes, so the forecast can only be benchmarked against timing guidance."
+
+  - id: exp-apge
+    as_of: "2026-04-03"
+    actual_trial_state: "topline_available"
+    actual_outcome: "positive_noncomparable_estimand"
+    actual_date: "2026-03-23"
+    actual_metric_label: "Week 52 EASI-75 maintenance among Week 16 responders"
+    actual_metric_value: 0.75
+    comparable_to_emulator_primary: false
+    source_type: "official company press release"
+    source_date: "2026-03-23"
+    source_url: "https://investors.apogeetherapeutics.com/news-releases/news-release-details/apogee-therapeutics-announces-positive-phase-2-part-52-week-data"
+    actual_result_summary: "Apogee reported positive 52-week maintenance data. Among Week 16 responders, 75% and 85% maintained EASI-75 with every 3-month and 6-month dosing, respectively; vIGA 0/1 maintenance was 86% and 78%."
+    comparison_summary: "The result was clearly positive, but it is not directly comparable to the emulator's all-comer observed Q3M EASI-75 forecast. Warpspeed itself emphasized the estimand mismatch, and the real readout reinforces that point."
+
+  - id: exp-rzlt
+    as_of: "2026-04-03"
+    actual_trial_state: "redesigned_ongoing"
+    actual_outcome: "pending_design_changed"
+    comparable_to_emulator_primary: false
+    source_type: "official company press release"
+    source_date: "2025-09-02"
+    source_url: "https://ir.rezolutebio.com/news/detail/361/rezolute-announces-alignment-with-fda-on-streamlined-design-for-ongoing-phase-3-trial-of-ersodetug-in-tumor-hyperinsulinism"
+    actual_result_summary: "Rezolute announced that FDA agreed to streamline upLIFT into a single-arm open-label study with as few as 16 participants and said topline data were expected in the second half of 2026."
+    comparison_summary: "The registrational design changed materially after the forecast. That means the original Warpspeed probability is best interpreted as a forecast for the earlier design, not the final regulatory path."
+
+  - id: exp-vrtx
+    as_of: "2026-04-03"
+    actual_trial_state: "positive_interim_topline"
+    actual_outcome: "positive"
+    actual_date: "2026-03-09"
+    actual_metric_label: "UPCR reduction versus placebo"
+    actual_metric_value: 0.498
+    comparable_to_emulator_primary: false
+    source_type: "official partner press release relaying Vertex announcement"
+    source_date: "2026-03-11"
+    source_url: "https://www.ono-pharma.com/en/news/20260311.html"
+    actual_result_summary: "Vertex reported that RAINIER met the Week 36 interim primary endpoint with a 49.8% placebo-adjusted UPCR reduction (P<0.0001) and met secondary endpoints including Gd-IgA1 reduction and hematuria resolution."
+    comparison_summary: "The real trial produced a strong positive interim readout, consistent with the very high PoS forecast. The direct metric is UPCR rather than the emulator's eGFR-slope quantity, so this is directional rather than one-to-one validation."
+
+  - id: exp-agio
+    as_of: "2026-04-03"
+    actual_trial_state: "ongoing_no_public_topline"
+    actual_outcome: "pending"
+    comparable_to_emulator_primary: false
+    source_type: "official company update"
+    source_date: "2026-01-12"
+    source_url: "https://investor.agios.com/news-releases/news-release-details/agios-outlines-2026-strategic-priorities-and-key-milestones"
+    secondary_source_date: "2026-03-02"
+    secondary_source_url: "https://clinicaltrials.gov/study/NCT05490446"
+    actual_result_summary: "Agios said enrollment in the Phase 2b LR-MDS trial of tebapivat had been completed in 2025 and guided to topline results in the first half of 2026. The registry remained active without posted results as of March 2, 2026."
+    comparison_summary: "No direct validation is possible yet because no official topline efficacy dataset was located. The strongest validation available is that trial timing remained broadly consistent with the forecast window."
+
+  - id: exp-xene
+    as_of: "2026-04-03"
+    actual_trial_state: "topline_available"
+    actual_outcome: "positive"
+    actual_date: "2026-03-09"
+    actual_metric_label: "Median percent change in monthly focal onset seizure frequency"
+    actual_metric_value: -0.532
+    comparable_to_emulator_primary: false
+    source_type: "official company press release"
+    source_date: "2026-03-09"
+    source_url: "https://investor.xenon-pharma.com/news-releases/news-release-details/xenon-announces-positive-topline-data-phase-3-x-tole2-study"
+    actual_result_summary: "X-TOLE2 met the primary endpoint in both dose groups. MPC was -53.2% for 25 mg and -34.5% for 15 mg versus -10.4% for placebo."
+    comparison_summary: "The forecast called for a high probability of success and that was directionally correct. The actual efficacy was stronger than the emulator's central treatment-difference framing."
+
+  - id: exp-tecx
+    as_of: "2026-04-03"
+    actual_trial_state: "ongoing_readout_pending"
+    actual_outcome: "pending"
+    comparable_to_emulator_primary: false
+    source_type: "official company update"
+    source_date: "2026-02-26"
+    source_url: "https://www.globenewswire.com/news-release/2026/02/26/3246161/0/en/Tectonic-Therapeutic-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results-and-Recent-Business-Highlights.html"
+    actual_result_summary: "Tectonic said the randomized placebo-controlled TX45 APEX Phase 2 trial remained ongoing and that topline results were expected in 2026."
+    comparison_summary: "No efficacy validation is available yet because no public topline readout was found."
+
+  - id: exp-cybn
+    as_of: "2026-04-03"
+    actual_trial_state: "no_public_topline_found"
+    actual_outcome: "pending"
+    comparable_to_emulator_primary: false
+    source_type: "official company transition update"
+    source_date: "2026-01-28"
+    source_url: "https://ir.helus.com/investors/news/news-details/2026/HELUS-Pharma-Propels-Therapeutic-Innovation-in-Mental-Health-and-Commences-Trading-on-Nasdaq/default.aspx"
+    actual_result_summary: "HELUS, the renamed company, said HLP004 (previously CYB004) still had Phase 2 topline data expected in Q1 2026. No public topline dataset was located through April 3, 2026."
+    comparison_summary: "The trial appears close to readout, but no official efficacy release was found. This is an inference from the latest official milestone update and the absence of a subsequent topline announcement."
+
+  - id: exp-goss
+    as_of: "2026-04-03"
+    actual_trial_state: "topline_available"
+    actual_outcome: "negative_primary_miss"
+    actual_date: "2026-02-23"
+    actual_metric_label: "Placebo-adjusted 6MWD Hodges-Lehmann effect"
+    actual_metric_value: 13.3
+    comparable_to_emulator_primary: true
+    source_type: "official company press release"
+    source_date: "2026-02-23"
+    source_url: "https://ir.gossamerbio.com/news-releases/news-release-details/gossamer-bio-announces-topline-results-phase-3-prosera-study"
+    actual_result_summary: "PROSERA missed the prespecified alpha threshold. The placebo-adjusted 6MWD effect was +13.3 meters with p=0.0320 against alpha 0.025."
+    comparison_summary: "This is the cleanest validation case in the set: the forecast expected a low PoS and a modest treatment effect around 10 meters, and the actual result was a near-threshold failure with a modest positive effect."
+
+  - id: exp-idya
+    as_of: "2026-04-03"
+    actual_trial_state: "readout_delayed"
+    actual_outcome: "pending"
+    comparable_to_emulator_primary: false
+    source_type: "official company timing update"
+    source_date: "2026-03-22"
+    source_url: "https://ir.ideayabio.com/2026-03-22-IDEAYA-Biosciences-Upcoming-Investor-Relations-Events-and-Updated-Darovasertib-Topline-Results-Guidance-from-Phase-2-3-OptimUM-02-Trial"
+    actual_result_summary: "IDEAYA pushed OptimUM-02 timing, saying database lock was projected in the first half of April 2026 with topline analysis to follow thereafter."
+    comparison_summary: "The trial had not publicly read out by April 3, 2026, so the forecast cannot yet be scored on efficacy. The timing itself slipped beyond the forecast's implied late-March expectation."
+
+  - id: exp-nams
+    as_of: "2026-04-03"
+    actual_trial_state: "ongoing_blinded_event_rate_update"
+    actual_outcome: "pending"
+    comparable_to_emulator_primary: false
+    source_type: "official company update"
+    source_date: "2026-01-29"
+    source_url: "https://ir.newamsterdampharma.com/news-releases/news-release-details/newamsterdam-pharma-highlights-2025-achievements-and-outlines"
+    actual_result_summary: "NewAmsterdam said the blinded PREVAIL MACE event rate appeared in line with expectations and that cash runway extended through the anticipated PREVAIL readout; no public topline efficacy release was found."
+    comparison_summary: "The outcome trial remains pending, so only blinded operational validation is available rather than a true efficacy comparison."

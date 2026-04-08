@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use MCSim, please cite the package."
+title: "MCSim"
+version: "0.1.0"
+type: software
+authors:
+  - family-names: "Dai"
+    given-names: "Dai"
+    email: "daik54015@gmail.com"
+repository-code: "https://github.com/dai540/MCSim"
+url: "https://dai540.github.io/MCSim/"
+license: "MIT"
