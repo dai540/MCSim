@@ -1,0 +1,25 @@
+pandoc: 3.1.11
+pkgdown: 2.2.0
+pkgdown_sha: ~
+articles:
+  forecast-exp-agio: forecast-exp-agio.html
+  forecast-exp-amgn: forecast-exp-amgn.html
+  forecast-exp-apge: forecast-exp-apge.html
+  forecast-exp-celc: forecast-exp-celc.html
+  forecast-exp-cybn: forecast-exp-cybn.html
+  forecast-exp-goss: forecast-exp-goss.html
+  forecast-exp-idya: forecast-exp-idya.html
+  forecast-exp-mltx: forecast-exp-mltx.html
+  forecast-exp-nams: forecast-exp-nams.html
+  forecast-exp-nvs: forecast-exp-nvs.html
+  forecast-exp-rvmd: forecast-exp-rvmd.html
+  forecast-exp-rzlt: forecast-exp-rzlt.html
+  forecast-exp-tecx: forecast-exp-tecx.html
+  forecast-exp-vrtx: forecast-exp-vrtx.html
+  forecast-exp-xene: forecast-exp-xene.html
+  getting-started: getting-started.html
+  validation-overview: validation-overview.html
+last_built: 2026-04-08T22:39Z
+urls:
+  reference: https://dai540.github.io/MCSim/reference
+  article: https://dai540.github.io/MCSim/articles
