@@ -1,37 +1,26 @@
 Package: MCSim
 Type: Package
-Title: Monte Carlo Reconstruction of Warpspeed Forecasts
+Title: Minimal Monte Carlo Reconstruction of Warpspeed Forecasts
 Version: 0.1.0
-Authors@R: c(
-    person(
-      given = "Dai",
-      family = "Dai",
-      role = c("aut", "cre"),
-      email = "daik54015@gmail.com"
-    )
+Authors@R: person(
+    given = "Dai",
+    family = "",
+    role = c("aut", "cre"),
+    email = "daik54015@gmail.com"
   )
-Author: Dai Dai [aut, cre]
-Maintainer: Dai Dai <daik54015@gmail.com>
-Description: Reconstructs public-facing Warpspeed clinical trial forecasts
-    from supplied PDF forecast pages. The package stores a forecast catalog,
-    simulates compact Monte Carlo emulators for time-to-event, binary, and
-    continuous endpoints, summarizes reconstruction accuracy, and generates
-    trial-level validation tables and plots against public readouts when such
-    readouts are available.
+Author: Dai [aut, cre]
+Maintainer: Dai <daik54015@gmail.com>
+Description: Reconstructs public-facing Warpspeed clinical trial forecast pages
+    from compact built-in metadata extracted from supplied PDF copies. The
+    package provides a small forecast catalog, a generic Monte Carlo emulator
+    based on published headline intervals, and validation helpers for comparing
+    those forecasts with later public trial updates.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Depends:
     R (>= 4.2.0)
-Imports:
-    dplyr,
-    ggplot2,
-    purrr,
-    rlang,
-    scales,
-    tibble,
-    yaml
 Suggests:
     knitr,
     pkgdown,

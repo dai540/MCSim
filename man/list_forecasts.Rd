@@ -2,16 +2,13 @@
 % Please edit documentation in R/catalog.R
 \name{list_forecasts}
 \alias{list_forecasts}
-\title{List forecasts in tabular form}
+\title{List forecasts in compact form}
 \usage{
-list_forecasts(catalog = read_mcsim_catalog())
-}
-\arguments{
-\item{catalog}{A catalog returned by \code{\link[=read_mcsim_catalog]{read_mcsim_catalog()}}.}
+list_forecasts()
 }
 \value{
-A tibble with one row per forecast.
+A \code{data.frame} with the package's forecast index.
 }
 \description{
-List forecasts in tabular form
+List forecasts in compact form
 }

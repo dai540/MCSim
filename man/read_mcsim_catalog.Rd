@@ -2,17 +2,13 @@
 % Please edit documentation in R/catalog.R
 \name{read_mcsim_catalog}
 \alias{read_mcsim_catalog}
-\title{Read the Warpspeed forecast catalog}
+\title{Read the built-in forecast catalog}
 \usage{
-read_mcsim_catalog(path = mcsim_catalog_path())
-}
-\arguments{
-\item{path}{Path to the catalog YAML file.}
+read_mcsim_catalog()
 }
 \value{
-A list of forecast specifications.
+A \code{data.frame} with one row per forecast.
 }
 \description{
-Loads the YAML catalog that summarizes the 15 supplied Warpspeed PDF
-forecasts and their emulator settings.
+Read the built-in forecast catalog
 }

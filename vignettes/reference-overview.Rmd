@@ -1,0 +1,47 @@
+---
+title: "Reference Overview"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Reference Overview}
+  %\VignetteEngine{knitr::rmarkdown}
+  \usepackage[utf8]{inputenc}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(MCSim)
+```
+
+This article maps the package API to the objects returned by each function.
+
+## Catalog functions
+
+- `read_mcsim_catalog()`: full forecast table
+- `list_forecasts()`: short index for browsing
+- `get_forecast()`: one-row forecast record
+
+## Simulation functions
+
+- `simulate_forecast()`: returns a list with `summary`, `draws`, and `forecast`
+- `plot_forecast_simulation()`: base R histogram for one simulation object
+- `run_catalog_analysis()`: one-row summary per forecast
+- `summarise_catalog_analysis()`: one-row catalog-wide metrics
+
+## Validation functions
+
+- `read_mcsim_validation()`: full validation table
+- `get_mcsim_validation()`: one-row validation record
+- `compare_with_actual()`: merges one simulation summary with one public update
+- `summarise_validation_status()`: counts records by validation outcome
+
+## Example return shapes
+
+```{r}
+fit <- simulate_forecast("exp-xene", n_draws = 500, seed = 7)
+str(fit$summary)
+str(fit$draws)
+str(read_mcsim_validation())
+```
+
+The package intentionally uses plain data frames and lists so the return objects
+stay stable and easy to inspect.

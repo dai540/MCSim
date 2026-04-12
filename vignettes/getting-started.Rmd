@@ -1,86 +1,53 @@
 ---
-title: "Getting Started with MCSim"
+title: "Getting Started"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting Started with MCSim}
+  %\VignetteIndexEntry{Getting Started}
   %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
+  \usepackage[utf8]{inputenc}
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  fig.width = 8,
-  fig.height = 5,
-  warning = FALSE,
-  message = FALSE
-)
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(MCSim)
 ```
 
-## Scope
+`MCSim` is designed to start from the built-in compact catalog and run a single
+forecast simulation with minimal setup.
 
-`MCSim` reconstructs public Warpspeed forecast pages from bundled PDF-derived
-specifications. It is designed for sensitivity analysis, validation, and
-article generation around those public forecast artifacts.
-
-## Catalog
-
-The catalog contains 15 trial forecasts across three endpoint families.
+## Load the catalog
 
 ```{r}
-list_forecasts() |>
-  dplyr::count(archetype)
+catalog <- read_mcsim_catalog()
+head(list_forecasts(), 3)
 ```
 
 ## Run one forecast
 
 ```{r}
-spec <- get_forecast_spec("exp-amgn")
-result <- simulate_forecast(spec, n_draws = 4000, seed = 42)
-
-result$summary
+forecast <- get_forecast("exp-goss")
+fit <- simulate_forecast(forecast, n_draws = 2000, seed = 123)
+fit$summary
 ```
 
-## Run the full catalog audit
+## Inspect the simulation
+
+```{r fig.width=7, fig.height=4}
+plot_forecast_simulation(fit)
+```
+
+## Compare with the public trial update
 
 ```{r}
-analysis_tbl <- run_catalog_analysis(n_draws = 2000, seed = 123)
-summarise_catalog_analysis(analysis_tbl)
+compare_with_actual("exp-goss", n_draws = 2000, seed = 123)
 ```
 
-## Calibration plots
+## Run the full catalog
 
 ```{r}
-plot_catalog_calibration(analysis_tbl)
+analysis <- run_catalog_analysis(n_draws = 1000, seed = 1)
+summarise_catalog_analysis(analysis)
 ```
 
-```{r}
-plot_catalog_error(analysis_tbl)
-```
-
-## Trial-level validation
-
-```{r}
-spec <- get_forecast_spec("exp-goss")
-validation <- get_trial_validation("exp-goss")
-result <- simulate_forecast(spec, n_draws = 5000, seed = 123)
-
-trial_forecast_summary_table(spec, result, validation)
-trial_validation_table(validation)
-```
-
-```{r}
-plot_trial_metric_comparison(result, validation)
-```
-
-## Trial reports
-
-The pkgdown site includes one article per forecast. Those articles bundle:
-
-- forecast provenance
-- published forecast parameters
-- a compact mathematical model
-- reconstruction diagnostics
-- public-trial validation tables and figures
+This package ships only compact metadata, so all examples run without external
+downloads.

@@ -1,0 +1,76 @@
+---
+title: "Forecast Model Guide"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Forecast Model Guide}
+  %\VignetteEngine{knitr::rmarkdown}
+  \usepackage[utf8]{inputenc}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(MCSim)
+```
+
+This guide documents the minimal statistical model used by `MCSim`.
+
+## Data contract
+
+Each bundled forecast record includes:
+
+- a unique `id`
+- the endpoint `archetype`
+- the published headline estimate
+- the published 95% interval
+- the direction of benefit
+- the target probability of success
+
+```{r}
+names(read_mcsim_catalog())
+```
+
+## Working scale
+
+The emulator uses the log scale for ratio metrics and the raw scale for other
+metrics.
+
+For a forecast with central estimate `m` and 95% interval `[l, u]`, define the
+working-scale transform `g(.)` as:
+
+```text
+g(x) = log(x)   for ratio metrics
+g(x) = x        otherwise
+```
+
+The latent effect is then:
+
+```text
+theta ~ Normal(g(m), sigma^2)
+sigma = (g(u) - g(l)) / (2 * qnorm(0.975))
+```
+
+## Success rule
+
+If the compact metadata includes a published null, that null is used directly.
+Otherwise the package calibrates an implied threshold from the published
+probability of success.
+
+```text
+P(success) = P(theta <= c)   if lower values are better
+P(success) = P(theta >= c)   if higher values are better
+```
+
+`c` is either the transformed published null or the transformed implied
+threshold.
+
+## Why the model is intentionally simple
+
+The goal is not to recreate every latent slider from the PDF pages. The goal is
+to preserve:
+
+- the public central effect
+- the public uncertainty interval
+- the public direction of benefit
+- the public probability-of-success framing
+
+That design keeps the repository small and the code auditable.

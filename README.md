@@ -4,19 +4,70 @@
 [![R-CMD-check](https://github.com/dai540/MCSim/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/dai540/MCSim/actions/workflows/R-CMD-check.yaml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-`MCSim` is an R package for reconstructing public Warpspeed clinical trial
-forecast pages from supplied PDF reports. It standardizes three core tasks:
+`MCSim` is a minimal R package for reconstructing the public-facing outputs of
+Warpspeed clinical trial forecast pages from compact built-in metadata. The
+package is intentionally narrow. It does not attempt to recover private
+Warpspeed internals, scrape dynamic web state, or ship large derived assets.
+Instead, it stores only a small catalog of forecast summaries and a matching
+validation table, then exposes a lightweight Monte Carlo workflow that can be
+reproduced from those inputs.
 
 <https://dai540.github.io/MCSim/>
 
-- `simulate_forecast()` for running a compact Monte Carlo emulator for one trial
-- `run_catalog_analysis()` for checking reconstruction accuracy across the full catalog
-- trial-level validation helpers for comparing each forecast with later public readouts
+## Why this package exists
 
-The package is intentionally narrow. It does not claim access to
-`warpspeed.sh` internals. Instead, it rebuilds the public-facing logic that is
-visible from the forecast PDF pages: published probability of success, headline
-metric, interval, and slider-level modeling assumptions.
+The package is built around a simple constraint: keep the repository small while
+still making the forecast reconstruction workflow usable and inspectable.
+
+That leads to four design choices:
+
+1. Only compact metadata is bundled.
+2. The simulation engine is generic and interval-based.
+3. Validation uses public trial updates only.
+4. Documentation is written as pkgdown articles instead of shipping bulky
+   rendered artifacts in the repository.
+
+## What is included
+
+`MCSim` includes two built-in tables under `inst/extdata/`.
+
+- `forecasts.csv`: 15 forecast records reconstructed from the supplied PDF
+  copies, with identifiers, titles, endpoint labels, headline estimates,
+  intervals, direction of benefit, and target probability of success.
+- `validation.csv`: 15 validation records summarizing later public trial
+  milestones, including public readouts where available and operational status
+  notes where no efficacy dataset has yet been released.
+
+No external data download is required. The package ships only the compact data
+needed to reproduce the examples in the documentation.
+
+## Core workflow
+
+The package exposes a small set of functions.
+
+- `read_mcsim_catalog()` loads the forecast catalog.
+- `list_forecasts()` returns the compact forecast index.
+- `get_forecast()` retrieves one forecast record by ID.
+- `simulate_forecast()` runs the generic Monte Carlo emulator for one record.
+- `run_catalog_analysis()` evaluates the full catalog.
+- `read_mcsim_validation()` loads the trial validation table.
+- `compare_with_actual()` combines one simulated forecast with its public trial
+  update when available.
+
+The generic simulation model is deliberately simple:
+
+1. Read the published central estimate and 95% interval.
+2. Convert the metric to the working scale.
+   Ratio metrics use the log scale.
+   Identity, rate, and count metrics stay on the raw scale.
+3. Back-calculate a standard deviation from the published interval width.
+4. Simulate trial-level draws from a normal distribution on the working scale.
+5. Apply a success rule using the published null when available, or an implied
+   threshold calibrated from the published probability of success when no common
+   null exists in the compact data.
+
+This gives a reproducible emulator with very little code and without storing
+large intermediate objects.
 
 ## Installation
 
@@ -34,114 +85,92 @@ install.packages("remotes")
 remotes::install_github("dai540/MCSim")
 ```
 
-Or install from a source tarball:
-
-```r
-install.packages("path/to/MCSim_<version>.tar.gz", repos = NULL, type = "source")
-```
-
 Then load the package:
 
 ```r
 library(MCSim)
 ```
 
-## Citation
-
-If you use `MCSim`, cite the package as:
-
-> Dai (2026). *MCSim: Monte Carlo Reconstruction of Warpspeed Forecasts*. R package.
-> <https://dai540.github.io/MCSim/>
-
-You can also retrieve the citation from R:
-
-```r
-citation("MCSim")
-```
-
-## What MCSim does
-
-`MCSim` does three things.
-
-- Stores a trial catalog extracted from 15 Warpspeed forecast PDFs
-- Reconstructs compact Monte Carlo emulators for time-to-event, binary, and continuous endpoints
-- Benchmarks those reconstructions against public readouts when later trial evidence is available
-
-In practice, the package is doing this:
-
-- `read_mcsim_catalog()` loads the forecast catalog
-- `get_forecast_spec()` retrieves one trial specification
-- `simulate_forecast()` runs the emulator for that trial
-- `run_catalog_analysis()` and `summarise_catalog_analysis()` measure reconstruction quality across the catalog
-- `get_trial_validation()` and related helpers assemble trial-level validation tables, plots, and narrative summaries
-
-## Main functions
-
-- `read_mcsim_catalog()`
-- `get_forecast_spec()`
-- `list_forecasts()`
-- `simulate_forecast()`
-- `run_catalog_analysis()`
-- `summarise_catalog_analysis()`
-- `plot_catalog_calibration()`
-- `plot_catalog_error()`
-- `get_trial_validation()`
-- `plot_trial_primary_with_actual()`
-- `plot_trial_metric_comparison()`
-
-## Forecast families
-
-The package covers three recurring Warpspeed forecast families:
-
-- `tte`: time-to-event models driven by hazard-ratio uncertainty
-- `binary`: arm-vs-arm, threshold-rate, and threshold-count response models
-- `continuous`: mean-difference style endpoint models such as PVR, HAM-A, 6MWD, or eGFR slope
-
-## Example
+## Quick example
 
 ```r
 library(MCSim)
 
-spec <- get_forecast_spec("exp-goss")
-result <- simulate_forecast(spec, n_draws = 5000, seed = 123)
-validation <- get_trial_validation("exp-goss")
+forecast <- get_forecast("exp-goss")
+fit <- simulate_forecast(forecast, n_draws = 4000, seed = 123)
+comparison <- compare_with_actual("exp-goss", n_draws = 4000, seed = 123)
 
-result$summary
-trial_forecast_summary_table(spec, result, validation)
-plot_trial_metric_comparison(result, validation)
+fit$summary
+comparison
 ```
 
-## Validation status
+To scan the whole catalog:
 
-As of the current bundled validation snapshot, the package includes:
+```r
+analysis <- run_catalog_analysis(n_draws = 2000, seed = 1)
+summarise_catalog_analysis(analysis)
+```
 
-- 15 forecast-page reconstructions
-- 15 trial-level report articles
-- 4 public topline readouts with direct or directional validation notes
-- official-source timing or status notes for the remaining pending trials
+## Documentation structure
 
-## Tutorials
-
-The pkgdown site is organized around:
+The pkgdown site is organized into four sections and keeps the repository free
+of committed rendered site files.
 
 - `Getting Started`
-- `Validation Overview`
-- 15 trial-level forecast reports
-- function reference
+  - package installation and first simulation
+- `Guides`
+  - data contract and modeling assumptions
+- `Tutorials`
+  - a complete single-trial walkthrough
+- `Reference`
+  - function reference plus a compact return-object guide
 
-## What MCSim does not do
+## Validation scope
 
-- It does not reproduce hidden Warpspeed code or unpublished priors
-- It does not scrape dynamic client-side state from `warpspeed.sh`
-- It does not replace protocol-level statistical analysis plans
-- It does not claim exact endpoint estimand parity where public readouts changed design or reported a different metric
+The package does not claim that every public readout is directly comparable to
+the forecasted estimand. Each validation record therefore distinguishes among:
+
+- direct primary-comparable outcomes
+- positive or negative but non-comparable outcomes
+- pending trials
+- materially redesigned programs
+
+This distinction matters. A forecast can be directionally reasonable while still
+not matching the eventual endpoint, analysis population, or operational design.
+
+## Repository policy
+
+This repository is kept intentionally small.
+
+- No `docs/` directory is committed.
+- No `.Rcheck` directory is retained.
+- No `.tar.gz` build artifact is retained.
+- No temporary `tmp_*` directory is retained.
+- No large downloaded dataset is bundled.
+
+If site or check artifacts are created locally for verification, they should be
+deleted before commit.
 
 ## Package layout
 
-- `R/catalog.R`: catalog loading and forecast metadata
-- `R/engine_*.R`: core emulator engines for each endpoint family
-- `R/analysis.R`: catalog-level reconstruction summaries
-- `R/plotting.R`: distribution and calibration plots
-- `R/validation.R`: trial-level validation tables, plots, and article text helpers
-- `vignettes/`: package overview and trial-report articles
-- `inst/extdata/`: bundled forecast catalog and validation metadata
+- `R/catalog.R`: catalog readers and forecast lookup helpers
+- `R/simulate.R`: generic Monte Carlo emulator and catalog analysis helpers
+- `R/validation.R`: validation readers and comparison helpers
+- `R/mcsim-package.R`: package-level documentation and internal file helpers
+- `inst/extdata/`: compact built-in CSV metadata
+- `vignettes/`: pkgdown articles for getting started, guides, tutorials, and
+  reference-oriented usage
+- `.github/workflows/`: CI and pkgdown deployment
+
+## Limitations
+
+`MCSim` is a compact emulator, not a reproduction of private Warpspeed code.
+That means:
+
+- it uses only the bundled headline metadata
+- it does not reconstruct every slider-level latent variable
+- it does not infer unpublished priors
+- it does not replace protocol-level statistical analysis
+
+The package is therefore best treated as a transparent, minimal reconstruction
+tool for public-facing forecast summaries.

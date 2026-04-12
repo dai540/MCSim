@@ -1,0 +1,53 @@
+---
+title: "Single-Trial Walkthrough"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Single-Trial Walkthrough}
+  %\VignetteEngine{knitr::rmarkdown}
+  \usepackage[utf8]{inputenc}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(MCSim)
+```
+
+This tutorial walks through one trial from lookup to simulation to public
+validation.
+
+## Step 1: retrieve the forecast
+
+```{r}
+forecast <- get_forecast("exp-goss")
+forecast[, c("id", "title", "primary_label", "primary_value", "primary_lower", "primary_upper", "target_pos")]
+```
+
+## Step 2: simulate the forecast
+
+```{r}
+fit <- simulate_forecast(forecast, n_draws = 4000, seed = 42)
+fit$summary
+```
+
+## Step 3: visualize the draw distribution
+
+```{r fig.width=7, fig.height=4}
+plot_forecast_simulation(fit)
+```
+
+## Step 4: compare with the later public result
+
+```{r}
+comparison <- compare_with_actual("exp-goss", n_draws = 4000, seed = 42)
+comparison
+```
+
+## Step 5: inspect the validation note
+
+```{r}
+validation <- get_mcsim_validation("exp-goss")
+validation[, c("actual_outcome", "actual_date", "actual_result_summary", "comparison_summary")]
+```
+
+This example is useful because `exp-goss` is one of the cleaner direct
+comparisons in the bundled validation table.

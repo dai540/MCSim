@@ -1,8 +1,0 @@
-bibentry(
-  bibtype = "Manual",
-  title = "MCSim: Monte Carlo Reconstruction of Warpspeed Forecasts",
-  author = person("Dai", "Dai"),
-  year = "2026",
-  note = "R package version 0.1.0",
-  url = "https://dai540.github.io/MCSim/"
-)
